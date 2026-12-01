@@ -169,3 +169,14 @@ footer.foot { text-align: center; color: var(--muted); font: 500 .72rem var(--mo
   h1::after, .tower.wobble, .chart .ln, .chart rect, .widget.landed { animation: none !important; }
   .chart .ln { stroke-dashoffset: 0; }
 }
+
+/* ---------- today headline cards ---------- */
+a.stat.spot { color: inherit; text-decoration: none; display: block; }
+a.stat.spot:hover { border-color: var(--amber); transform: translateY(-3px); box-shadow: 0 12px 34px rgba(0, 0, 0, .5); }
+.stat.spot .n { font-size: 2.3rem; } .stat.spot .l:last-child { text-transform: none; letter-spacing: 0; } .stat .n.up { color: var(--green); } .stat .n.down { color: var(--red); }
+.stat .mv { font: 600 1.15rem var(--mono); }
+.stat.mood { text-align: center; padding-bottom: 12px; } .stat.mood svg { width: 150px; display: block; margin: 4px auto 0; }
+.stat.mood .n { font-size: 1.05rem; letter-spacing: .12em; }
+.needle { transform-origin: 60px 62px; transform-box: view-box; } .needle.swing { transition: transform 1.4s cubic-bezier(.3, 1.6, .5, 1); }
+.strip { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: -4px 0 20px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 8px; background: rgba(0, 0, 0, .35); font: 500 .76rem var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.strip b { color: var(--text); font-weight: 600; font-size: .9rem; margin-right: 4px; }

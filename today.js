@@ -5,14 +5,32 @@
   catch (e) { document.getElementById("last-run").textContent = "No data yet — the first daily run has not completed."; return; }
 
   document.getElementById("last-run").textContent = `LAST RUN ${fmtTime(status.run_time)} · UTC DATE ${status.run_time.slice(0, 10)}`;
-  const stat = (n, l, ico) => `<div class="stat"><span class="ico">${ico}</span><div class="n" data-to="${n}">0</div><div class="l">${l}</div></div>`;
-  document.getElementById("stats").innerHTML =
-    stat(status.days_with_success, "days with a successful run", "🗓") + stat(status.items, "items tracked", "🪙") +
-    stat(status.new_today, "appeared today", "🆕") + stat(status.gone_today, "disappeared today", "🚪");
-  document.querySelectorAll(".stat .n").forEach(el => {  // count up
-    const to = Number(el.dataset.to); if (Theme.reduce || to < 2) { el.textContent = to.toLocaleString(); return; }
-    const t0 = performance.now(); const step = t => { const k = Math.min(1, (t - t0) / 900); el.textContent = Math.round(to * (1 - (1 - k) ** 3)).toLocaleString(); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step);
-  });
+  /* status counts (from data/status.json) as a slim strip */
+  const ok = status.sources.filter(s => s.ok).length;
+  document.getElementById("strip").innerHTML =
+    `<span><b>${status.days_with_success}</b> days with a successful run</span><span><b>${status.items}</b> items tracked</span>` +
+    `<span><b>${status.new_today}</b> appeared today</span><span><b>${status.gone_today}</b> disappeared today</span><span><b class="${ok === status.sources.length ? "up" : "down"}">${ok}/${status.sources.length}</b> sources online</span>`;
+
+  /* headline cards: all computed in the browser from the history file */
+  const all = JW.latestItems(rows), movers = all.filter(i => i.pct !== null);
+  const gain = [...movers].sort((x, y) => y.pct - x.pct)[0], lose = [...movers].sort((x, y) => x.pct - y.pct)[0];
+  const upCount = movers.filter(i => i.pct > 0).length, mood = movers.length ? Math.round(upCount / movers.length * 100) : null;
+  const moodLabel = m => m === null ? "NO DATA YET" : m < 20 ? "EXTREME FEAR" : m < 40 ? "FEAR" : m < 60 ? "NEUTRAL" : m < 80 ? "GREED" : "EXTREME GREED";
+  const both = all.filter(i => i.prev && i.market_cap_usd > 0 && i.prev.market_cap_usd > 0);
+  const capNow = all.reduce((s, i) => s + (i.market_cap_usd || 0), 0);
+  const capMove = both.length ? JW.pctChange(both.reduce((s, i) => s + i.prev.market_cap_usd, 0), both.reduce((s, i) => s + i.market_cap_usd, 0)) : null;
+  const spot = (ico, label, i, kind) => i ? `<a class="stat spot" href="browse.html?q=${encodeURIComponent(i.symbol)}"><span class="ico">${ico}</span><div class="l">${label}</div><div class="n ${kind}">${esc(i.symbol)}</div><div class="${kind} mv">${pct(i.pct)}</div><div class="l">${esc(i.item)} · ${usd(i.price_usd)} · since last run</div></a>`
+    : `<div class="stat spot"><span class="ico">${ico}</span><div class="l">${label}</div><div class="n">—</div><div class="l">after the second run</div></div>`;
+  const deg = mood === null ? -90 : -90 + mood * 1.8;
+  document.getElementById("headline").innerHTML =
+    spot("🚀", "Top gainer", gain, "up") + spot("📉", "Top loser", lose, "down") +
+    `<div class="stat mood"><div class="l">Market mood · ${upCount} of ${movers.length} coins up</div>
+       <svg viewBox="0 0 120 70" aria-label="Market mood gauge"><path d="M10 62 A50 50 0 0 1 110 62" fill="none" stroke="url(#mg)" stroke-width="10" stroke-linecap="round"/>
+         <defs><linearGradient id="mg"><stop offset="0" stop-color="#ff4560"/><stop offset=".5" stop-color="#ffb81f"/><stop offset="1" stop-color="#1fe08f"/></linearGradient></defs>
+         <g class="needle" style="transform:rotate(${deg}deg)"><line x1="60" y1="62" x2="60" y2="22" stroke="#e7eaef" stroke-width="3" stroke-linecap="round"/></g><circle cx="60" cy="62" r="5" fill="#e7eaef"/></svg>
+       <div class="n mv" style="color:${mood === null ? "var(--muted)" : mood >= 60 ? "var(--green)" : mood < 40 ? "var(--red)" : "var(--amber)"}">${moodLabel(mood)}</div></div>` +
+    `<div class="stat spot"><span class="ico">🏦</span><div class="l">Tracked market cap</div><div class="n">${JW.big(capNow)}</div><div class="${JW.cls(capMove)} mv">${capMove === null ? "—" : pct(capMove)}</div><div class="l">change since last run</div></div>`;
+  if (!Theme.reduce) requestAnimationFrame(() => document.querySelector(".needle")?.classList.add("swing"));
 
   document.getElementById("sources").innerHTML = status.sources.map(s =>
     `<tr><td>${esc(s.name)}</td><td><span class="pill ${s.ok ? "ok" : "bad"}">${s.ok ? "online" : "down"}</span></td><td class="num">${s.count.toLocaleString()}</td></tr>`).join("");
