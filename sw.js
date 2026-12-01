@@ -1,6 +1,6 @@
 /* Service worker: app shell cached on install; data files network-first so the
    latest data loads online and the last-loaded copy is shown offline. */
-const VERSION = "v1";
+const VERSION = "v2";
 const SHELL = ["./", "index.html", "browse.html", "trends.html", "style.css", "app.js", "charts.js",
   "today.js", "browse.js", "trends.js", "theme.js", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 const DATA = ["data/history.csv", "data/status.json"];

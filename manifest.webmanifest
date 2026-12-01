@@ -1,12 +1,12 @@
 {
   "name": "Data Tracker",
   "short_name": "DataTracker",
-  "description": "Daily prices for 30 coins, with what moved since the previous run.",
+  "description": "Prices for 30 coins, a ticker tape, paper trades, and a tower of coins to pull apart.",
   "start_url": "index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f6f7f4",
-  "theme_color": "#1f6f54",
+  "background_color": "#07090c",
+  "theme_color": "#07090c",
   "icons": [
     {
       "src": "icon-192.png",
