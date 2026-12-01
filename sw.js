@@ -1,12 +1,13 @@
 /* Service worker: app shell cached on install; data files network-first so the
    latest data loads online and the last-loaded copy is shown offline. */
-const VERSION = "v3";
+const VERSION = "v4";
 const SHELL = ["./", "index.html", "browse.html", "trends.html", "style.css", "app.js", "charts.js",
   "today.js", "browse.js", "trends.js", "theme.js", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 const DATA = ["data/history.csv", "data/status.json"];
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL.concat(DATA)).catch(() => c.addAll(SHELL))));
+  const fresh = list => list.map(u => new Request(u, { cache: "reload" }));  // skip the browser's HTTP cache: install the newest files
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(fresh(SHELL.concat(DATA))).catch(() => c.addAll(fresh(SHELL)))));
   self.skipWaiting();
 });
 self.addEventListener("activate", e => {
