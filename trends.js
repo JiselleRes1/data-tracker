@@ -15,6 +15,7 @@
   const sum = a => a.reduce((x, y) => x + y, 0);
   const mean = a => sum(a) / a.length;
   const sd = a => { const m = mean(a); return Math.sqrt(sum(a.map(x => (x - m) ** 2)) / (a.length - 1)); };
+  const median = a => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
   const f2 = x => x.toFixed(2);
   $("asof").textContent = `Based on ${rows.length.toLocaleString()} rows in the history file: ${itemIds.length} items over ${days.length} day${days.length === 1 ? "" : "s"} (${first} to ${last}).`;
 
@@ -102,7 +103,7 @@
     .filter(Boolean).sort((a, b) => b.value - a.value);
   if (turn.length) {
     add(`${turn[0].label} trades the most for its size: ${f2(turn[0].value)}% of its market cap changed hands in 24 hours`,
-      `Turnover = 24h volume ÷ market cap × 100, from each item's latest volume_24h_usd and market_cap_usd. The median across ${turn.length} items is ${f2(turn.map(x => x.value).sort((a, b) => a - b)[Math.floor(turn.length / 2)])}%; the lowest is ${turn[turn.length - 1].label} at ${f2(turn[turn.length - 1].value)}%. The chart shows the ten highest.`,
+      `Turnover = 24h volume ÷ market cap × 100, from each item's latest volume_24h_usd and market_cap_usd. The median across ${turn.length} items is ${f2(median(turn.map(x => x.value)))}%; the lowest is ${turn[turn.length - 1].label} at ${f2(turn[turn.length - 1].value)}%. The chart shows the ten highest.`,
       el => Charts.hbars(el, turn.slice(0, 10).map(x => ({ label: x.label, value: Number(f2(x.value)) })), { ariaLabel: "Turnover", fmt: v => v + "%" }));
   } else add("No turnover to report", "Turnover = 24h volume ÷ market cap.", none);
 
