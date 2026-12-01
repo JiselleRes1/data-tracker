@@ -4,21 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Browse · Data Tracker</title>
-<meta name="description" content="Search, filter and sort the latest values; star the coins you want to keep.">
-<meta name="theme-color" content="#124a30">
+<meta name="description" content="Search, filter and sort the latest values; star coins and place paper trades.">
+<meta name="theme-color" content="#07090c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="style.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<script>try{if(sessionStorage.getItem("jw.frost"))document.documentElement.classList.add("frosted")}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;600;700&family=Special+Elite&display=swap" rel="stylesheet">
 </head>
 <body>
 <main>
-  <h1 data-sleigh>Browse the Wish List</h1>
+  <h1>The Order Book</h1>
   <p class="sub" id="summary">Loading…</p>
+  <section class="card" id="book"><h2>📒 Your book — paper trades</h2>
+    <p class="muted">Drag a coin by its ⠿ handle onto <b>LONG</b> (bet it rises) or <b>SHORT</b> (bet it falls), or use the buttons on a row. Positions open at the latest price and are scored against every new daily run. Practice only, no real money.</p>
+    <div class="zones"><div class="zone long" id="zone-long">LONG<small>drop a coin here</small></div><div class="zone short" id="zone-short">SHORT<small>drop a coin here</small></div></div>
+    <div id="positions"></div></section>
   <div class="controls">
     <label>Search names<input id="q" type="search" placeholder="e.g. bitcoin or SOL"></label>
     <label>Source<select id="source"><option value="">All sources</option></select></label>
@@ -28,12 +31,12 @@
       <option value="rank">Rank</option><option value="price_usd">Price</option><option value="market_cap_usd">Market cap</option>
       <option value="volume_24h_usd">24h volume</option><option value="change_24h_pct">24h change</option><option value="pct">Since last run</option></select></label>
     <button id="order" aria-label="Sort direction">▲ Ascending</button>
-    <button id="shortlist-only" aria-pressed="false">🎁 Shortlist (<span id="shortlist-count">0</span>)</button>
+    <button id="shortlist-only" aria-pressed="false">★ Shortlist (<span id="shortlist-count">0</span>)</button>
   </div>
   <section class="card" id="results"></section>
 </main>
 <script src="app.js"></script>
-<script src="browse.js"></script>
 <script src="theme.js"></script>
+<script src="browse.js"></script>
 </body>
 </html>
