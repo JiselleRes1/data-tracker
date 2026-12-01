@@ -5,22 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trends · Data Tracker</title>
 <meta name="description" content="Findings computed in your browser from the full history file.">
-<meta name="theme-color" content="#124a30">
+<meta name="theme-color" content="#07090c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="style.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<script>try{if(sessionStorage.getItem("jw.frost"))document.documentElement.classList.add("frosted")}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;600;700&family=Special+Elite&display=swap" rel="stylesheet">
 </head>
 <body>
 <main>
-  <h1 data-sleigh>Winter Forecast for the Coins</h1>
+  <h1>The Research Desk</h1>
   <p class="sub" id="asof">Loading…</p>
-  <section class="card" id="explorer" hidden>
-    <h2>📈 Every value over the days</h2>
+  <p class="muted">Grab the ⠿ handle on any card to rearrange the report.</p>
+  <div class="board" id="board">
+  <section class="card widget full" data-w="explorer" id="explorer" hidden>
+    <h2><span class="grip" title="Drag to rearrange" aria-label="Drag to rearrange">⠿</span> 📈 Every value over the days</h2>
     <p class="muted">Pick a value and the items to draw. “Index” rescales each item to 100 on its first day so coins of very different sizes can share one chart.</p>
     <div class="controls">
       <label>Value<select id="metric">
@@ -32,11 +33,11 @@
     <div class="picker" id="picker"></div>
     <div class="chart" id="explorer-chart"></div>
   </section>
-  <div id="sections"></div>
+  </div>
 </main>
 <script src="app.js"></script>
 <script src="charts.js"></script>
-<script src="trends.js"></script>
 <script src="theme.js"></script>
+<script src="trends.js"></script>
 </body>
 </html>

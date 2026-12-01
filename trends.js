@@ -106,6 +106,7 @@
       el => Charts.hbars(el, turn.slice(0, 10).map(x => ({ label: x.label, value: Number(f2(x.value)) })), { ariaLabel: "Turnover", fmt: v => v + "%" }));
   } else add("No turnover to report", "Turnover = 24h volume ÷ market cap.", none);
 
-  $("sections").innerHTML = sections.map((s, i) => `<section class="card finding"><h2>${esc(s.heading)}</h2><p>${esc(s.para)}</p><div class="chart" id="chart-${i}"></div></section>`).join("");
+  $("board").insertAdjacentHTML("beforeend", sections.map((s, i) => `<section class="card widget finding full" data-w="f${i}"><h2><span class="grip" title="Drag to rearrange" aria-label="Drag to rearrange">⠿</span> ${esc(s.heading)}</h2><p>${esc(s.para)}</p><div class="chart" id="chart-${i}"></div></section>`).join(""));
   sections.forEach((s, i) => s.draw($("chart-" + i)));
+  JW.sortable($("board"), "datatracker.order.trends", (card, n) => { Theme.marketEvent(); Theme.toast("Report rearranged", `Moved to position ${n}.`); });
 })();
