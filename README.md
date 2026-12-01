@@ -47,7 +47,8 @@ python -m pipeline.run --no-issue      # skips the GitHub Issue step
 | `pipeline/build.py` | Builds `data/history.csv` from `data/raw/` |
 | `pipeline/moves.py` | The move rule and the appeared / disappeared logic |
 | `pipeline/run.py` | The daily run: fetch, build, status file, Issue |
-| `tests/` | pytest suite: source conversion, move rule, history logic (including a second run on the same day), run behaviour |
+| `pipeline/__init__.py` | Marks `pipeline` as a Python package |
+| `tests/test_sources.py`, `tests/test_moves.py`, `tests/test_build.py`, `tests/test_run.py`, `tests/conftest.py` | pytest suite: source conversion, the move rule, history logic (including a second run on the same day), run behaviour; `conftest.py` holds shared test helpers |
 | `.github/workflows/daily.yml` | Runs the pipeline four times a day and commits the data |
 | `.github/workflows/tests.yml` | Runs the tests on every push |
 | `data/raw/<date>/<source>.json.gz` | What each source returned that day |
@@ -60,6 +61,8 @@ python -m pipeline.run --no-issue      # skips the GitHub Issue step
 | `app.js`, `style.css`, `theme.js` | Shared navigation, ticker tape, data loading, formatting and the drag-to-rearrange helper; the shared colors and fonts (the trading-desk theme); the background chart, flashes, toasts and market alerts (calmer when the visitor prefers reduced motion) |
 | `manifest.webmanifest`, `sw.js`, `icon-*.png` | Makes the site installable and usable offline |
 | `requirements.txt` | Python dependencies (`requests`, `pytest`) |
+| `.gitignore` | Keeps caches and virtual environments out of the repository |
+| `README.md` | This file |
 
 ## Sources
 
