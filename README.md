@@ -57,7 +57,7 @@ python -m pipeline.run --no-issue      # skips the GitHub Issue step
 | `index.html`, `today.js` | Today page |
 | `browse.html`, `browse.js` | Browse page (filters, search, sort, starred shortlist) |
 | `trends.html`, `trends.js`, `charts.js` | Trends page: every number is computed in the browser from `history.csv`; dependency-free SVG charts |
-| `app.js`, `style.css`, `theme.js` | Shared navigation, data loading and formatting; colors and fonts (the North Pole theme); falling snow, freeze-over page transitions and Santa's sleigh (off when the visitor prefers reduced motion) |
+| `app.js`, `style.css`, `theme.js` | Shared navigation, ticker tape, data loading, formatting and the drag-to-rearrange helper; the shared colors and fonts (the trading-desk theme); the background chart, flashes, toasts and market alerts (calmer when the visitor prefers reduced motion) |
 | `manifest.webmanifest`, `sw.js`, `icon-*.png` | Makes the site installable and usable offline |
 | `requirements.txt` | Python dependencies (`requests`, `pytest`) |
 
@@ -113,12 +113,14 @@ On the first run there is nothing to compare, so the Issue says so.
 
 ## Site
 
+Every page has a ticker tape of all 30 coins across the top and cards that can be dragged into a new order (the order is saved in the browser). A drop triggers a market alert using a real coin's latest move.
+
 Three pages share one navigation bar, fonts and colors, and load the two data files in the
 browser. **Today** shows the time of the last run, each source's status, the counts, every item's
-latest values with the change since the previous run, and the biggest moves. **Browse** has
+latest values with the change since the previous run, and the biggest moves. It also has *The Tower*: the ten largest coins as Jenga blocks sized by market-cap share; drag blocks out and the tower falls once you pull more than half of it. **Browse** has
 filters (source, size by rank, direction since the last run), a name search, a sort on every
 numeric column (up or down), and a star on each item; the shortlist is saved in the browser's
-`localStorage`. **Trends** draws any numeric value over the days for the items you pick, and has
+`localStorage`. It also has *the book*: drag a coin onto LONG or SHORT to open a paper trade at the latest price, scored against every new daily run (practice only). **Trends** draws any numeric value over the days for the items you pick, and has
 five findings, each with its numbers, how they are computed from the history file, and a chart.
 The site is installable (web app manifest + service worker). Online, the pages load the data from
 the network; offline, they show the last data loaded.
