@@ -1,0 +1,15 @@
+{
+  "run_time": "2027-01-01T06:35:25Z",
+  "sources": [
+    {
+      "name": "coingecko",
+      "ok": true,
+      "count": 20
+    },
+    {
+      "name": "coinpaprika",
+      "ok": true,
+      "count": 10
+    }
+  ]
+}
